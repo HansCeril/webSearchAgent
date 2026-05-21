@@ -15,6 +15,8 @@ class Settings(BaseSettings):
     embedding_model: str = "sentence-transformers/all-mpnet-base-v2"
     embedding_dimension: int = 768
 
+    database_url: str = "postgresql+asyncpg://postgres:postgres@localhost:5432/medai"
+
     app_name: str = "MedAI Backend"
     debug: bool = False
     data_dir: str = "data"

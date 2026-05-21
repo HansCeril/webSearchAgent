@@ -1,0 +1,9 @@
+{
+  "title": "Iron Deficiency Anemia: Diagnosis and Management",
+  "content": "Iron deficiency anemia (IDA) is the most common nutritional deficiency worldwide, affecting approximately 2 billion people. It results from inadequate iron stores to support normal erythropoiesis.\n\nDiagnostic criteria include:\n- Hemoglobin below normal reference range (men <13 g/dL, women <12 g/dL)\n- Low serum ferritin (<12 µg/L is diagnostic; <30 µg/L suggests iron depletion)\n- Elevated transferrin saturation <20%\n- Elevated TIBC (total iron binding capacity) >360 µg/dL\n- Microcytic hypochromic red blood cells (MCV <80 fL, MCH <27 pg)\n\nThe peripheral blood smear shows microcytic, hypochromic red cells with anisocytosis and poikilocytosis. Reticulocyte count is typically low.\n\nCauses:\n- Chronic blood loss (GI bleeding, menorrhagia) — most common in adults\n- Inadequate dietary intake — common in children and pregnant women\n- Malabsorption (celiac disease, post-gastrectomy)\n- Increased demand (pregnancy, rapid growth)\n\nTreatment:\n1. Oral iron: ferrous sulfate 325mg three times daily (180mg elemental iron/day)\n2. IV iron: for malabsorption, intolerance, or severe/rapidly symptomatic anemia\n3. Identify and treat underlying cause\n\nMonitoring: reticulocytosis within 7-10 days; Hb rises 1-2 g/dL per month. Continue 3 months after normalization to replenish stores.",
+  "authors": ["Camaschella C"],
+  "journal": "New England Journal of Medicine",
+  "year": 2019,
+  "doi": "10.1056/NEJMra1809190",
+  "category": "hematology"
+}

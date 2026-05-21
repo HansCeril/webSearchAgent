@@ -1,19 +1,20 @@
 import uuid
 from qdrant_client.models import PointStruct
+from langchain_text_splitters import RecursiveCharacterTextSplitter
 from src.core.config import get_settings
 from src.core.embedder import embed_texts
 from src.rag.qdrant_store import get_qdrant_client, ensure_collection
 
+_splitter = RecursiveCharacterTextSplitter(
+    chunk_size=3000,
+    chunk_overlap=300,
+    length_function=len,
+    separators=["\n\n", "\n", ". ", " ", ""],
+)
 
-def _chunk_text(text: str, chunk_size: int = 800, overlap: int = 150) -> list[str]:
-    words = text.split()
-    chunks = []
-    start = 0
-    while start < len(words):
-        end = min(start + chunk_size, len(words))
-        chunks.append(" ".join(words[start:end]))
-        start += chunk_size - overlap
-    return chunks
+
+def _chunk_text(text: str) -> list[str]:
+    return _splitter.split_text(text)
 
 
 def index_article(
@@ -22,6 +23,24 @@ def index_article(
     content: str,
     metadata: dict,
 ) -> list[str]:
+    """Split an article into chunks, embed them, and upsert into Qdrant.
+
+    Uses :data:`_splitter` (``RecursiveCharacterTextSplitter``, 3000 chars,
+    300 overlap) to preserve paragraph and sentence boundaries.  Each chunk
+    is stored as an independent Qdrant point with a random UUID so individual
+    chunks can be deleted without affecting sibling chunks.
+
+    Args:
+        article_id: Identifier of the parent article (stored in payload).
+        title: Article title, stored in every chunk's payload.
+        content: Full article text to split and embed.
+        metadata: Additional key/value pairs merged into each chunk's payload
+                  (e.g. ``authors``, ``journal``, ``year``, ``doi``).
+
+    Returns:
+        List of Qdrant point UUIDs for the upserted chunks.  Returns an empty
+        list if ``content`` produces no chunks after splitting.
+    """
     settings = get_settings()
     ensure_collection()
 
@@ -56,6 +75,11 @@ def index_article(
 
 
 def delete_article_chunks(chunk_ids: list[str]) -> None:
+    """Delete a set of Qdrant points by their chunk UUIDs.
+
+    Args:
+        chunk_ids: List of point UUIDs returned by :func:`index_article`.
+    """
     settings = get_settings()
     client = get_qdrant_client()
     client.delete(

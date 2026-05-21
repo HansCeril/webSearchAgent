@@ -68,6 +68,22 @@ After gathering sufficient evidence, call generate_diagnosis_report with:
 
 
 def format_analysis_for_agent(patient: dict, analysis: dict) -> str:
+    """Render patient demographics and lab results as a Markdown table string.
+
+    Produces a structured block that Claude can parse without additional
+    context: patient header (name, age, gender, history, medications) followed
+    by an analysis header (type, date, laboratory, notes) and a pipe-delimited
+    results table with reference ranges and status flags.
+
+    Args:
+        patient: Patient dict (``model_dump`` output) including at minimum
+                 ``first_name``, ``last_name``, and ``gender``.
+        analysis: Analysis dict including ``analysis_type``, ``collection_date``,
+                  and a ``results`` list of result dicts.
+
+    Returns:
+        A multi-line Markdown string ready to be embedded in a Claude prompt.
+    """
     lines = [
         f"## Patient Information",
         f"- Name: {patient['first_name']} {patient['last_name']}",

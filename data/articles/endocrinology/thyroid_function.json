@@ -1,0 +1,9 @@
+{
+  "title": "Thyroid Function Tests: Diagnosis and Management of Thyroid Disorders",
+  "content": "TSH (Thyroid Stimulating Hormone) — normal range 0.4-4.0 mIU/L:\n- First-line screening due to high sensitivity\n- Elevated TSH (>4.0): primary hypothyroidism\n- Suppressed TSH (<0.1): hyperthyroidism\n- Mildly elevated TSH (4-10) with normal FT4: subclinical hypothyroidism\n\nPrimary Hypothyroidism:\n- TSH elevated + FT4 low\n- Most common cause: Hashimoto's thyroiditis (autoimmune, check TPO antibodies)\n- Treatment: levothyroxine, target TSH 0.5-2.0 mIU/L\n- Monitoring: TSH recheck 6-8 weeks after dose change\n\nHyperthyroidism:\n- TSH suppressed + FT4 and/or FT3 elevated\n- Graves' disease: diffuse goiter, TSH receptor antibodies, ophthalmopathy\n- Toxic multinodular goiter: heterogeneous uptake on scan\n- Treatment: antithyroid drugs (methimazole), radioiodine, or surgery\n\nSubclinical Hypothyroidism:\n- TSH 4-10 mIU/L, normal FT4\n- Treat if: TSH >10, symptomatic, pregnant, or TPO+ with TSH >5\n\nThyroiditis:\n- Painful (subacute): viral, transient hyperthyroid then hypothyroid\n- Painless (silent, postpartum): autoimmune, usually transient",
+  "authors": ["Garber JR", "Cobin RH", "Gharib H"],
+  "journal": "Endocrine Practice",
+  "year": 2012,
+  "doi": "10.4158/EP.18.S2.1",
+  "category": "endocrinology"
+}

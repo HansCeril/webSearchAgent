@@ -1,0 +1,9 @@
+{
+  "title": "Chronic Kidney Disease: Diagnosis, Staging and Management",
+  "content": "CKD is defined as kidney abnormalities persisting >3 months with health implications.\n\nDiagnosis:\n- eGFR <60 mL/min/1.73m² for >3 months, OR\n- Markers of kidney damage (proteinuria, hematuria, imaging abnormalities)\n\nStaging by eGFR (CKD-EPI equation):\n- G1: eGFR ≥90 (normal or high, with damage markers)\n- G2: eGFR 60-89 (mildly decreased)\n- G3a: eGFR 45-59 (mild-moderate decrease)\n- G3b: eGFR 30-44 (moderate-severe decrease)\n- G4: eGFR 15-29 (severely decreased)\n- G5: eGFR <15 (kidney failure)\n\nLaboratory findings:\n- Elevated serum creatinine and BUN (urea)\n- Decreased eGFR\n- Normocytic anemia (decreased erythropoietin)\n- Metabolic acidosis (decreased HCO3)\n- Hyperphosphatemia, hypocalcemia\n- Hyperkalemia (especially G4-G5)\n- Elevated PTH (secondary hyperparathyroidism)\n\nProteinuria staging (albuminuria):\n- A1: <30 mg/g creatinine (normal to mildly increased)\n- A2: 30-300 mg/g (moderately increased)\n- A3: >300 mg/g (severely increased)\n\nManagement:\n- RAAS blockade (ACEi or ARB) for proteinuric CKD\n- Glycemic control (target HbA1c <7% in diabetic nephropathy)\n- BP target <130/80 mmHg\n- Sodium restriction\n- Anemia: erythropoiesis-stimulating agents, IV iron\n- Prepare for renal replacement therapy (dialysis/transplant) in G4-G5",
+  "authors": ["Inker LA", "Astor BC", "Fox CH"],
+  "journal": "Annals of Internal Medicine",
+  "year": 2014,
+  "doi": "10.7326/M14-1539",
+  "category": "nephrology"
+}

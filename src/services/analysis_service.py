@@ -1,29 +1,43 @@
 from uuid import UUID
+from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy import select
 from src.models.analysis import BiologicalAnalysis, AnalysisCreate
-from src.storage.repository import JsonRepository
-
-_repo: JsonRepository[BiologicalAnalysis] | None = None
+from src.storage.db_models import AnalysisTable
 
 
-def get_repo() -> JsonRepository[BiologicalAnalysis]:
-    global _repo
-    if _repo is None:
-        _repo = JsonRepository(BiologicalAnalysis, "analyses")
-    return _repo
+def _to_model(row: AnalysisTable) -> BiologicalAnalysis:
+    return BiologicalAnalysis.model_validate(row, from_attributes=True)
 
 
-def create_analysis(data: AnalysisCreate) -> BiologicalAnalysis:
-    analysis = BiologicalAnalysis(**data.model_dump())
-    return get_repo().save(analysis)
+async def create_analysis(db: AsyncSession, data: AnalysisCreate) -> BiologicalAnalysis:
+    row = AnalysisTable(
+        patient_id=data.patient_id,
+        analysis_type=data.analysis_type.value,
+        results=[r.model_dump(mode="json") for r in data.results],
+        laboratory=data.laboratory,
+        collection_date=data.collection_date,
+        clinical_notes=data.clinical_notes,
+    )
+    db.add(row)
+    await db.commit()
+    await db.refresh(row)
+    return _to_model(row)
 
 
-def get_analysis(analysis_id: UUID) -> BiologicalAnalysis | None:
-    return get_repo().get(analysis_id)
+async def get_analysis(db: AsyncSession, analysis_id: UUID) -> BiologicalAnalysis | None:
+    row = await db.get(AnalysisTable, analysis_id)
+    return _to_model(row) if row else None
 
 
-def list_analyses_by_patient(patient_id: UUID) -> list[BiologicalAnalysis]:
-    return get_repo().filter_by("patient_id", patient_id)
+async def list_analyses(db: AsyncSession) -> list[BiologicalAnalysis]:
+    result = await db.execute(select(AnalysisTable).order_by(AnalysisTable.created_at.desc()))
+    return [_to_model(r) for r in result.scalars().all()]
 
 
-def list_analyses() -> list[BiologicalAnalysis]:
-    return get_repo().list()
+async def list_analyses_by_patient(db: AsyncSession, patient_id: UUID) -> list[BiologicalAnalysis]:
+    result = await db.execute(
+        select(AnalysisTable)
+        .where(AnalysisTable.patient_id == patient_id)
+        .order_by(AnalysisTable.created_at.desc())
+    )
+    return [_to_model(r) for r in result.scalars().all()]

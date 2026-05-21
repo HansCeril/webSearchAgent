@@ -1,0 +1,15 @@
+services:
+  api:
+    # Pas de rebuild nécessaire : le code est monté en volume
+    volumes:
+      - .:/app              # Monte tout le projet dans /app
+      - ./data:/app/data    # Conserve les données persistantes
+    command: >
+      uvicorn main:app
+      --host 0.0.0.0
+      --port 8000
+      --reload
+      --reload-dir /app/src
+      --reload-dir /app/main.py
+    environment:
+      WATCHFILES_FORCE_POLLING: "true"   # Nécessaire sur macOS/Docker Desktop

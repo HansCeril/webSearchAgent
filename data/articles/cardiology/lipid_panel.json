@@ -1,0 +1,9 @@
+{
+  "title": "Interpretation of the Lipid Panel and Cardiovascular Risk",
+  "content": "The standard lipid panel includes total cholesterol, LDL-C, HDL-C, and triglycerides.\n\nLDL Cholesterol (LDL-C) — primary target:\n- Optimal: <100 mg/dL (<2.6 mmol/L)\n- Near optimal: 100-129 mg/dL\n- Borderline high: 130-159 mg/dL\n- High: 160-189 mg/dL\n- Very high: ≥190 mg/dL\n\nHDL Cholesterol:\n- Low (cardiovascular risk factor): <40 mg/dL (men), <50 mg/dL (women)\n- Protective: ≥60 mg/dL\n\nTriglycerides:\n- Normal: <150 mg/dL\n- Borderline high: 150-199 mg/dL\n- High: 200-499 mg/dL\n- Very high (pancreatitis risk): ≥500 mg/dL\n\nTotal Cholesterol:\n- Desirable: <200 mg/dL\n- Borderline high: 200-239 mg/dL\n- High: ≥240 mg/dL\n\nNon-HDL cholesterol (total - HDL) = all atherogenic lipoproteins:\n- Target: LDL target + 30 mg/dL\n\nTreatment thresholds (ACC/AHA 2019):\n- High-intensity statin: established ASCVD, LDL ≥190, diabetes age 40-75\n- Moderate statin: 10-year risk ≥7.5%\n- Lifestyle modification first for lower risk\n\nSecondary causes of hyperlipidemia:\n- Hypothyroidism (elevated LDL, TG)\n- Diabetes (elevated TG, low HDL)\n- Nephrotic syndrome (elevated LDL)\n- Chronic kidney disease",
+  "authors": ["Grundy SM", "Stone NJ", "Bailey AL"],
+  "journal": "Journal of the American College of Cardiology",
+  "year": 2019,
+  "doi": "10.1016/j.jacc.2018.11.003",
+  "category": "cardiology"
+}

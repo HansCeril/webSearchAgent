@@ -1,20 +1,20 @@
 from uuid import UUID
+from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy import select
 from src.models.article import MedicalArticle, ArticleCreate
-from src.storage.repository import JsonRepository
+from src.storage.db_models import ArticleTable
 from src.rag.indexer import index_article, delete_article_chunks
 
-_repo: JsonRepository[MedicalArticle] | None = None
+
+def _to_model(row: ArticleTable) -> MedicalArticle:
+    return MedicalArticle.model_validate(row, from_attributes=True)
 
 
-def get_repo() -> JsonRepository[MedicalArticle]:
-    global _repo
-    if _repo is None:
-        _repo = JsonRepository(MedicalArticle, "articles")
-    return _repo
-
-
-def create_and_index_article(data: ArticleCreate) -> MedicalArticle:
-    article = MedicalArticle(**data.model_dump())
+async def create_and_index_article(db: AsyncSession, data: ArticleCreate) -> MedicalArticle:
+    payload = data.model_dump(mode="json")
+    row = ArticleTable(**payload)
+    db.add(row)
+    await db.flush()  # get the UUID before indexing
 
     metadata = {
         "authors": data.authors,
@@ -24,27 +24,33 @@ def create_and_index_article(data: ArticleCreate) -> MedicalArticle:
         "category": data.category,
     }
     chunk_ids = index_article(
-        article_id=str(article.id),
+        article_id=str(row.id),
         title=data.title,
         content=data.content,
         metadata=metadata,
     )
-    article.chunk_ids = chunk_ids
-    return get_repo().save(article)
+    row.chunk_ids = chunk_ids
+    await db.commit()
+    await db.refresh(row)
+    return _to_model(row)
 
 
-def get_article(article_id: UUID) -> MedicalArticle | None:
-    return get_repo().get(article_id)
+async def get_article(db: AsyncSession, article_id: UUID) -> MedicalArticle | None:
+    row = await db.get(ArticleTable, article_id)
+    return _to_model(row) if row else None
 
 
-def list_articles() -> list[MedicalArticle]:
-    return get_repo().list()
+async def list_articles(db: AsyncSession) -> list[MedicalArticle]:
+    result = await db.execute(select(ArticleTable).order_by(ArticleTable.created_at.desc()))
+    return [_to_model(r) for r in result.scalars().all()]
 
 
-def delete_article(article_id: UUID) -> bool:
-    article = get_repo().get(article_id)
-    if not article:
+async def delete_article(db: AsyncSession, article_id: UUID) -> bool:
+    row = await db.get(ArticleTable, article_id)
+    if not row:
         return False
-    if article.chunk_ids:
-        delete_article_chunks(article.chunk_ids)
-    return get_repo().delete(article_id)
+    if row.chunk_ids:
+        delete_article_chunks(row.chunk_ids)
+    await db.delete(row)
+    await db.commit()
+    return True

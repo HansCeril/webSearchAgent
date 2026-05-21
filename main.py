@@ -4,6 +4,7 @@ from fastapi.middleware.cors import CORSMiddleware
 import logging
 
 from src.core.config import get_settings
+from src.storage.database import init_db
 from src.rag.qdrant_store import ensure_collection
 from src.api.routes import patients, analyses, diagnoses, articles
 
@@ -15,6 +16,8 @@ logger = logging.getLogger(__name__)
 async def lifespan(app: FastAPI):
     settings = get_settings()
     logger.info("Starting %s", settings.app_name)
+    await init_db()
+    logger.info("PostgreSQL tables ready")
     try:
         ensure_collection()
         logger.info("Qdrant collection '%s' ready", settings.qdrant_articles_collection)

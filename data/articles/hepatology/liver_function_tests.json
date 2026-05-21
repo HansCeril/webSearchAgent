@@ -1,0 +1,9 @@
+{
+  "title": "Hepatocellular Injury: Interpretation of Liver Function Tests",
+  "content": "Liver function tests (LFTs) encompass a panel of blood tests assessing hepatic integrity and function.\n\nHepatocellular pattern (elevated transaminases):\n- ALT is more liver-specific than AST\n- AST/ALT ratio >2:1 suggests alcoholic hepatitis\n- Mild elevation (1-3x ULN): NAFLD, drug toxicity, viral hepatitis\n- Moderate (3-10x ULN): acute viral hepatitis, drug-induced liver injury\n- Severe (>10x ULN): acetaminophen toxicity, ischemic hepatitis, fulminant hepatitis\n\nCholestatic pattern (ALP + GGT elevation):\n- Elevated ALP with elevated GGT = hepatic origin confirmed\n- Causes: biliary obstruction, primary biliary cholangitis, PSC, drugs\n\nBilirubin:\n- Direct (conjugated) elevation: hepatocellular or cholestatic disease\n- Indirect (unconjugated) elevation: hemolysis, Gilbert syndrome\n\nSynthetic function markers:\n- Albumin (normal 35-50 g/L): low in chronic liver disease\n- PT/INR: prolonged in severe hepatic dysfunction\n- Low albumin + prolonged INR = significant hepatic impairment\n\nGGT: sensitive but non-specific; elevated by alcohol, drugs, biliary disease.",
+  "authors": ["Kwo PY", "Cohen SM", "Lim JK"],
+  "journal": "Gastroenterology",
+  "year": 2017,
+  "doi": "10.1053/j.gastro.2016.12.004",
+  "category": "hepatology"
+}
